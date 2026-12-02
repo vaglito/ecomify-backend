@@ -1,0 +1,25 @@
+services:
+  web:
+    build: .
+    image: ecomify-backend:latest
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DEBUG: "False"
+      SECRET_KEY: "${SECRET_KEY:-dev-only-change-me}"
+      ALLOWED_HOSTS: "${ALLOWED_HOSTS:-localhost,127.0.0.1,0.0.0.0}"
+      EMAIL_HOST_USER: "${EMAIL_HOST_USER:-}"
+      EMAIL_HOST_PASSWORD: "${EMAIL_HOST_PASSWORD:-}"
+      FRONTEND_URL: "${FRONTEND_URL:-http://localhost:3000}"
+      DATABASE_URL: "${DATABASE_URL:-sqlite:////data/db.sqlite3}"
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - ecomify_data:/data
+      - ecomify_media:/app/media
+    restart: unless-stopped
+
+volumes:
+  ecomify_data:
+  ecomify_media:
